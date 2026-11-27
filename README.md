@@ -13,13 +13,13 @@ Landing page estática para GitHub Pages: HTML5 semântico + Tailwind CSS (CDN) 
 ## Antes de publicar
 
 1. **WhatsApp:** substitua `5511999999999` pelos 3 links `https://wa.me/...` em `index.html` pelo seu número com DDI + DDD, apenas dígitos.
-2. **SEO:** `canonical`, `og:url` e `og:image` já apontam para `https://sandronsk1977-creator.github.io/sandroai/`. Se usar domínio próprio, atualize essas URLs.
+2. **SEO:** `canonical`, `og:url` e `og:image` apontam para `https://iai.projetosdisruptivos.com.br/`. O arquivo `CNAME` na raiz configura esse subdomínio no GitHub Pages.
 3. **Preview:** se quiser, troque `assets/og-preview.svg` por uma imagem JPG/PNG 1200×630 e atualize `og:image`, `og:image:type`, `og:image:width/height` e `twitter:image`. Use URL absoluta para máxima compatibilidade com WhatsApp e redes sociais.
 
 ## Publicar no GitHub Pages
 
 1. Repositório criado: `sandronsk1977-creator/sandroai` (arquivos na raiz).
-2. GitHub Pages habilitado no branch principal, pasta `/root`.
-3. Acesse `https://sandronsk1977-creator.github.io/sandroai/`.
+2. GitHub Pages habilitado no branch principal, pasta `/root`, com `CNAME` para `iai.projetosdisruptivos.com.br`.
+3. Acesse `https://iai.projetosdisruptivos.com.br/` (requer registro DNS do tipo CNAME apontando para `sandronsk1977-creator.github.io`).
 
 > Observação: o CDN do Tailwind (`cdn.tailwindcss.com`) é o indicado para protótipos e páginas estáticas simples. Para um projeto maior, compile o Tailwind localmente via CLI/PostCSS.
