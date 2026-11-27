@@ -7,7 +7,7 @@ Landing page estática para GitHub Pages: HTML5 semântico + Tailwind CSS (CDN) 
 - `index.html` — estrutura, conteúdo, Tailwind CDN, configuração de tema e meta tags SEO/Open Graph
 - `style.css` — apenas efeitos customizados (neon glow, circuitos, bordas em gradiente e animações)
 - `script.js` — menu mobile, scroll suave, animações de entrada e ícones Lucide
-- `assets/favicon.svg` — favicon
+- `favicon.ico` + `assets/favicon.png`, `assets/favicon-32x32.png`, `assets/favicon.svg`, `assets/apple-touch-icon.png` — ícone da aba em vários formatos/tamanhos
 - `assets/og-preview.svg` — imagem de preview para compartilhamento (1200×630)
 
 ## Antes de publicar
