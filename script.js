@@ -26,14 +26,13 @@
     lines.forEach((line) => line.setAttribute('aria-hidden', 'true'));
 
     const decrypt = (line, finalText, delay) => {
-      const start = performance.now() + delay;
+      const start = Date.now() + delay;
       const duration = 1100;
 
-      const frame = (now) => {
-        if (now < start) {
-          requestAnimationFrame(frame);
-          return;
-        }
+      const tick = setInterval(() => {
+        const now = Date.now();
+        if (now < start) return;
+
         const progress = Math.min((now - start) / duration, 1);
         const locked = Math.floor(finalText.length * progress);
         let output = '';
@@ -48,11 +47,11 @@
         }
 
         line.textContent = output;
-        if (progress < 1) requestAnimationFrame(frame);
-        else line.textContent = finalText;
-      };
-
-      requestAnimationFrame(frame);
+        if (progress >= 1) {
+          clearInterval(tick);
+          line.textContent = finalText;
+        }
+      }, 40);
     };
 
     lines.forEach((line, index) => decrypt(line, finalTexts[index], index * 220));
