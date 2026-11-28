@@ -14,6 +14,50 @@
   };
   renderIcons();
 
+  /* ---------- Animação de "decriptação" na headline ---------- */
+  const heroTitle = document.getElementById('hero-title');
+
+  if (heroTitle && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lines = [...heroTitle.querySelectorAll('.neon-gradient')];
+    const finalTexts = lines.map((line) => line.textContent);
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*@!<>/';
+
+    heroTitle.setAttribute('aria-label', finalTexts.join(' '));
+    lines.forEach((line) => line.setAttribute('aria-hidden', 'true'));
+
+    const decrypt = (line, finalText, delay) => {
+      const start = performance.now() + delay;
+      const duration = 1100;
+
+      const frame = (now) => {
+        if (now < start) {
+          requestAnimationFrame(frame);
+          return;
+        }
+        const progress = Math.min((now - start) / duration, 1);
+        const locked = Math.floor(finalText.length * progress);
+        let output = '';
+
+        for (let i = 0; i < finalText.length; i++) {
+          const char = finalText[i];
+          if (char === ' ' || i < locked) {
+            output += char;
+          } else {
+            output += chars[Math.floor(Math.random() * chars.length)];
+          }
+        }
+
+        line.textContent = output;
+        if (progress < 1) requestAnimationFrame(frame);
+        else line.textContent = finalText;
+      };
+
+      requestAnimationFrame(frame);
+    };
+
+    lines.forEach((line, index) => decrypt(line, finalTexts[index], index * 220));
+  }
+
   /* ---------- Menu mobile ---------- */
   const menuToggle = document.querySelector('.menu-toggle');
   const nav = document.getElementById('nav');
