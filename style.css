@@ -63,6 +63,19 @@ html {
   background-clip: text;
   color: transparent;
 }
+/* Pulsação neon suave na headline do hero */
+h1 .neon-gradient {
+  animation: neon-pulse 3s ease-in-out infinite;
+}
+@keyframes neon-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(0, 240, 255, 0.35)) drop-shadow(0 0 14px rgba(217, 0, 255, 0.20));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.75)) drop-shadow(0 0 30px rgba(217, 0, 255, 0.45));
+  }
+}
+
 .gold-text {
   color: var(--gold);
   text-shadow: 0 0 24px rgba(255, 215, 0, 0.28);
