@@ -12,7 +12,7 @@ Landing page estática para GitHub Pages: HTML5 semântico + Tailwind CSS (CDN) 
 
 ## Antes de publicar
 
-1. **WhatsApp:** os 3 CTAs usam `https://wa.me/5562999999999` com mensagem pré-preenchida. Para alterar, edite os links em `index.html`.
+1. **WhatsApp:** os CTAs e o botão flutuante usam `https://wa.me/5562984498565` com mensagem pré-preenchida. Para alterar, edite os links em `index.html`.
 2. **SEO:** `canonical`, `og:url` e `og:image` apontam para `https://iai.projetosdisruptivos.com.br/`. O arquivo `CNAME` na raiz configura esse subdomínio no GitHub Pages.
 3. **Preview:** se quiser, troque `assets/og-preview.svg` por uma imagem JPG/PNG 1200×630 e atualize `og:image`, `og:image:type`, `og:image:width/height` e `twitter:image`. Use URL absoluta para máxima compatibilidade com WhatsApp e redes sociais.
 
