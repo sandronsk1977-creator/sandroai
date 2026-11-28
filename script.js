@@ -122,7 +122,9 @@
 
       event.preventDefault();
       const offset = header ? header.offsetHeight + 12 : 12;
-      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      const top = targetID === 'topo'
+        ? 0
+        : target.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       history.replaceState(null, '', '#' + targetID);
     });
