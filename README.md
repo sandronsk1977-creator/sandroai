@@ -1,4 +1,4 @@
-# SF CYBER — Landing Page
+# SF CYBER Landing Page
 
 Landing page estática para GitHub Pages: HTML5 semântico + Tailwind CSS (CDN) + JavaScript Vanilla + ícones Lucide.
 
