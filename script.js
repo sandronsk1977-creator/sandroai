@@ -29,6 +29,9 @@
       const start = Date.now() + delay;
       const duration = 1100;
 
+      // Começa totalmente "criptografado"
+      line.textContent = finalText.replace(/[^\s]/g, () => chars[Math.floor(Math.random() * chars.length)]);
+
       const tick = setInterval(() => {
         const now = Date.now();
         if (now < start) return;
@@ -52,9 +55,18 @@
           line.textContent = finalText;
         }
       }, 40);
+
+      return tick;
     };
 
-    lines.forEach((line, index) => decrypt(line, finalTexts[index], index * 220));
+    let decryptTimers = [];
+    const playDecrypt = () => {
+      decryptTimers.forEach(clearInterval);
+      decryptTimers = lines.map((line, index) => decrypt(line, finalTexts[index], index * 220));
+    };
+
+    playDecrypt();
+    setInterval(playDecrypt, 5000);
   }
 
   /* ---------- Menu mobile ---------- */
