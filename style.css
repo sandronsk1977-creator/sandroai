@@ -143,6 +143,73 @@ h1 .neon-gradient {
   .nav-link.is-active::after { width: 100%; margin-top: 0; }
 }
 
+/* ---------- Barra de rolagem ---------- */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #00f0ff #040814;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #040814; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f0ff, #9d00ff 50%, #d900ff);
+  border: 2px solid #040814;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.55);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6ce7ff, #d900ff);
+  box-shadow: 0 0 16px rgba(217, 0, 255, 0.7);
+}
+
+/* ---------- WhatsApp flutuante ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: clamp(16px, 3vw, 28px);
+  bottom: clamp(16px, 3vw, 28px);
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 15px;
+  border: 1px solid rgba(0, 240, 255, 0.65);
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 30% 20%, rgba(0, 240, 255, 0.22), rgba(217, 0, 255, 0.18));
+  box-shadow: 0 0 18px rgba(0, 240, 255, 0.45), 0 0 34px rgba(217, 0, 255, 0.30);
+  animation: wa-pulse 2.4s ease-in-out infinite;
+}
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(0, 240, 255, 0.4);
+  border-radius: 50%;
+  animation: wa-ring 2.4s ease-out infinite;
+}
+.whatsapp-float > svg { width: 100%; height: 100%; }
+.whatsapp-float:hover {
+  animation: none;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 0 26px rgba(0, 240, 255, 0.75), 0 0 48px rgba(217, 0, 255, 0.5);
+}
+.whatsapp-float:hover::before { animation: none; opacity: 0; }
+
+@keyframes wa-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.45), 0 0 34px rgba(217, 0, 255, 0.30);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow: 0 0 28px rgba(0, 240, 255, 0.8), 0 0 52px rgba(217, 0, 255, 0.5);
+  }
+}
+@keyframes wa-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
 /* ---------- Botões neon ---------- */
 .btn-neon,
 .btn-outline-neon {
